@@ -9,7 +9,7 @@ import Niwa.TestComponent.BaseTest;
 
 public class loginTest extends BaseTest {
 
-	@Test
+	@Test(priority = 1)
 	public void loginPage() throws InterruptedException, IOException {
 
 		Thread.sleep(3000);
@@ -32,4 +32,9 @@ public class loginTest extends BaseTest {
 		Assert.assertEquals("Invalid credentials", login.getErrorMessaage());
 	}
 
+	@Test(priority = 3)
+	public void RequriedMessagevalidation() throws InterruptedException {
+		login.clickLoginWithoutCredentials();
+		Assert.assertEquals("Required", login.getRequiredMessgae());
+	}
 }

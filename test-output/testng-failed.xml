@@ -5,7 +5,7 @@
     <classes>
       <class name="tests.loginTest">
         <methods>
-          <include name="ErrorValidation"/>
+          <include name="RequriedMessagevalidation"/>
           <include name="LaunchApplication"/>
           <include name="tearDown"/>
         </methods>

@@ -26,4 +26,9 @@ public class Utility {
 		wait.until(ExpectedConditions.visibilityOf(findBy));
 	}
 
+	public void waitForErrorMessageToAppear(WebElement findBy) {
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+		wait.until(ExpectedConditions.visibilityOf(findBy));
+	}
+
 }
