@@ -6,7 +6,7 @@
     <classes>
       <class name="tests.AdminPageTest">
         <methods>
-          <include name="setUp"/>
+          <include name="LaunchApplication"/>
           <include name="adminPage"/>
           <include name="tearDown"/>
         </methods>
