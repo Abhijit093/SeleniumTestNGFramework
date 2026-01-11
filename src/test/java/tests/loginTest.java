@@ -32,4 +32,10 @@ public class loginTest extends BaseTest {
 		Assert.assertEquals("Invalid credentials", login.getErrorMessaage());
 	}
 
+	@Test(priority = 3)
+	public void RequriedMessagevalidation() throws InterruptedException {
+		login.clickLoginWithoutCredentials();
+		Assert.assertEquals("Required", login.getRequiredMessgae());
+	}
+
 }

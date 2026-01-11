@@ -23,7 +23,7 @@ public class LoginPOM extends Utility {
 	@FindBy(xpath = "//input[@name='password']")
 	private WebElement password;
 
-	@FindBy(xpath = "//button")
+	@FindBy(xpath = "//button[contains(@class,'oxd-button')]")
 	private WebElement submitButton;
 
 	@FindBy(xpath = "//div[@class='oxd-sidepanel-body']")
@@ -31,6 +31,9 @@ public class LoginPOM extends Utility {
 
 	@FindBy(xpath = "//div[contains(@class,'oxd-alert-content')]")
 	private WebElement InvalidErrorMessage;
+
+	@FindBy(xpath = "(//form[@class='oxd-form']/descendant::div[contains(@class,'oxd-input-group oxd-input-field-bottom-space')])[1]/child::span")
+	private WebElement RequiredMessage;
 
 	public void loginToApplication(String Username, String Password) throws InterruptedException {
 		Thread.sleep(5000);
@@ -43,10 +46,20 @@ public class LoginPOM extends Utility {
 		return titleValdation.isDisplayed();
 	}
 
+	public void clickLoginWithoutCredentials() throws InterruptedException {
+		Thread.sleep(5000);
+		submitButton.click();
+	}
+
 	public String getErrorMessaage() {
 		waitForWebElementToAppear(InvalidErrorMessage);
 		return InvalidErrorMessage.getText();
 
+	}
+
+	public String getRequiredMessgae() {
+		waitForErrorMessageToAppear(RequiredMessage);
+		return RequiredMessage.getText();
 	}
 
 	public void goTo() {

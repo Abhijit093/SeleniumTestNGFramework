@@ -7,10 +7,11 @@ import Niwa.TestComponent.BaseTest;
 
 public class AdminPageTest extends BaseTest {
 
-	@Test(dependsOnMethods = "loginPage")
+	@Test
 	public void adminPage() throws InterruptedException {
-		adminPOM admin = new adminPOM(driver);
-		admin.Admin("Abhi09", "Abhijit");
 
+		login.loginToApplication("admin", "admin123");
+		adminPOM admin = new adminPOM(driver);
+		admin.Admin("Abhijit", "test");
 	}
 }
